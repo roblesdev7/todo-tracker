@@ -1,0 +1,7 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /todos/
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /todos/index.html [L]

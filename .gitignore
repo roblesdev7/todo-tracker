@@ -1,0 +1,29 @@
+# Deploy secrets
+deploy.config
+
+# Environment
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# PHP
+vendor/
+coverage/

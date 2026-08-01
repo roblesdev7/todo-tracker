@@ -1,0 +1,11 @@
+Options -Indexes
+
+<FilesMatch "\.(env|log|ini|sql|md)$">
+Order allow,deny
+Deny from all
+</FilesMatch>
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]

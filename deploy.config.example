@@ -1,0 +1,6 @@
+SSH_ALIAS="wordpress"
+REMOTE_BACKEND="/home/u158097960/domains/joseroblesm.com/public_html/api/todos"
+REMOTE_FRONTEND="/home/u158097960/domains/joseroblesm.com/public_html"
+REMOTE_TODOS="/home/u158097960/domains/joseroblesm.com/public_html/todos"
+APP_PUBLIC_URL="https://joseroblesm.com"
+API_PUBLIC_URL="https://joseroblesm.com/api/todos/index.php"

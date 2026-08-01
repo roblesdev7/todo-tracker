@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="José Robles — Finanzas personales y productividad" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>José Robles</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0b1120;
+        --surface: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.08);
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --finance: #22c55e;
+        --finance-glow: rgba(34, 197, 94, 0.25);
+        --todos: #818cf8;
+        --todos-glow: rgba(129, 140, 248, 0.25);
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        min-height: 100vh;
+        color: var(--text);
+        line-height: 1.5;
+        background: var(--bg);
+        overflow-x: hidden;
+      }
+
+      .bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99, 102, 241, 0.18), transparent),
+          radial-gradient(ellipse 60% 50% at 100% 50%, rgba(34, 197, 94, 0.1), transparent),
+          radial-gradient(ellipse 50% 40% at 0% 80%, rgba(14, 165, 233, 0.08), transparent),
+          linear-gradient(165deg, #0b1120 0%, #111827 45%, #0f172a 100%);
+      }
+
+      .bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+        opacity: 0.4;
+        pointer-events: none;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 3.5rem 1.25rem 4rem;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 2.75rem;
+        animation: fadeUp 0.6s ease both;
+      }
+
+      .avatar {
+        width: 4rem;
+        height: 4rem;
+        margin: 0 auto 1.25rem;
+        border-radius: 1.125rem;
+        background: linear-gradient(135deg, #6366f1, #22c55e);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -0.04em;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.1),
+          0 12px 40px rgba(99, 102, 241, 0.25);
+      }
+
+      header h1 {
+        font-size: 1.85rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #fff;
+      }
+
+      header p {
+        margin-top: 0.5rem;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        flex: 1;
+      }
+
+      .app-card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1.125rem;
+        padding: 1.35rem 1.4rem;
+        backdrop-filter: blur(12px);
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+        animation: fadeUp 0.6s ease both;
+      }
+
+      .app-card:nth-child(1) {
+        animation-delay: 0.08s;
+      }
+
+      .app-card:nth-child(2) {
+        animation-delay: 0.16s;
+      }
+
+      .app-card:hover,
+      .app-card:focus-visible {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.07);
+        outline: none;
+      }
+
+      .app-card.finance:hover,
+      .app-card.finance:focus-visible {
+        border-color: rgba(34, 197, 94, 0.35);
+        box-shadow: 0 16px 48px var(--finance-glow);
+      }
+
+      .app-card.todos:hover,
+      .app-card.todos:focus-visible {
+        border-color: rgba(129, 140, 248, 0.35);
+        box-shadow: 0 16px 48px var(--todos-glow);
+      }
+
+      .card-top {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .icon-wrap {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.875rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+      }
+
+      .finance .icon-wrap {
+        background: rgba(34, 197, 94, 0.12);
+        box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.2);
+      }
+
+      .todos .icon-wrap {
+        background: rgba(129, 140, 248, 0.12);
+        box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.2);
+      }
+
+      .card-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .card-body h2 {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.02em;
+      }
+
+      .card-body p {
+        font-size: 0.84rem;
+        color: var(--muted);
+        margin-top: 0.35rem;
+        line-height: 1.45;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 1.1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .tag {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.28rem 0.55rem;
+        border-radius: 999px;
+      }
+
+      .finance .tag {
+        background: rgba(34, 197, 94, 0.14);
+        color: #4ade80;
+      }
+
+      .todos .tag {
+        background: rgba(129, 140, 248, 0.14);
+        color: #a5b4fc;
+      }
+
+      .arrow {
+        font-size: 1.1rem;
+        color: var(--muted);
+        transition: transform 0.2s ease, color 0.2s ease;
+      }
+
+      .app-card:hover .arrow {
+        transform: translateX(4px);
+        color: #fff;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 2.5rem;
+        font-size: 0.75rem;
+        color: #475569;
+        animation: fadeUp 0.6s ease 0.24s both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (min-width: 480px) {
+        .wrap {
+          padding-top: 4.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header>
+        <div class="avatar" aria-hidden="true">JR</div>
+        <h1>José Robles</h1>
+        <p>Finanzas y productividad · joseroblesm.com</p>
+      </header>
+
+      <div class="grid">
+        <a class="app-card finance" href="/finance/">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true">💰</div>
+            <div class="card-body">
+              <h2>Loan &amp; Budget</h2>
+              <p>
+                Control de ingresos, gastos y deudas. Préstamos, tarjetas,
+                pagos fijos y presupuesto mensual.
+              </p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">Finanzas</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="app-card todos" href="/todos/">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true">✅</div>
+            <div class="card-body">
+              <h2>Todo Tracker</h2>
+              <p>
+                Tareas, listas y recordatorios. Hoy, inbox, recurrentes y
+                subtareas — todo en un solo lugar.
+              </p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">Productividad</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
+
+      <footer>© 2026 José Robles</footer>
+    </div>
+  </body>
+</html>
